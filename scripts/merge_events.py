@@ -7,7 +7,6 @@ DATA_DIR = "data"
 ABR_FILE = os.path.join(DATA_DIR, "abr_data.json")
 COBRA_FILE = os.path.join(DATA_DIR, "cobra_tournaments.json")
 DISCORD_FILE = os.path.join(DATA_DIR, "discord_events.json")
-AESOPS_FILE = os.path.join(DATA_DIR, "aesops_tournaments.json")
 FACEBOOK_FILE = os.path.join(DATA_DIR, "facebook_data.json")
 MERGED_FILE = os.path.join("pages", "merged_events.json")
 
@@ -25,7 +24,6 @@ def load_json(filepath):
 abr_events = load_json(ABR_FILE)
 cobra_events = load_json(COBRA_FILE)
 discord_events = load_json(DISCORD_FILE)
-aesops_events = load_json(AESOPS_FILE)
 facebook_events = load_json(FACEBOOK_FILE)
 
 # Dictionary to store merged events by normalized date
@@ -117,18 +115,6 @@ for event in discord_events:
             merged_events[date]["images"].append(
                 f"https://cdn.discordapp.com/guild-events/{event['id']}/{event['image']}.png?size=512"
             )
-
-# Merge Aesops events
-for event in aesops_events:
-    date = event.get("normalized_date")
-    if date:
-        merged_events[date]["date"] = date
-        set_event_title(merged_events[date], event["title"])
-        merged_events[date]["sources"].append(
-            {"source": "AESOPS", "link": event["url"]}
-        )
-        merged_events[date]["details"].append(event["title"])
-        merged_events[date]["fields"].append(f"aesops_players={event['player_count']}")
 
 # Merge Facebook events
 for event in facebook_events:
